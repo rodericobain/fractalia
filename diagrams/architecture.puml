@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+actor "Equipo Comercial" as user
+rectangle "Frontend Admin (React)" as web
+rectangle "API Core (NestJS)" as api
+rectangle "Workers (BullMQ)" as worker
+database "PostgreSQL" as db
+queue "Redis" as redis
+rectangle "Qdrant" as qdrant
+rectangle "n8n" as n8n
+rectangle "Prometheus" as prom
+
+user --> web
+web --> api
+api --> db
+api --> redis
+api --> qdrant
+api --> n8n
+worker --> redis
+worker --> db
+prom --> api
+prom --> worker
+@enduml

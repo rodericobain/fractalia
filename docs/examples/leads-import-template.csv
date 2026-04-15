@@ -1,0 +1,4 @@
+firstName,lastName,role,email,phone,organization,source,preferredChannel
+María,González,Directora,maria.gonzalez@colegio-a.cl,+56987654321,Colegio A,campana-abril-2026,email
+Felipe,Rojas,Jefe UTP,felipe.rojas@colegio-b.cl,+56976543210,Colegio B,campana-abril-2026,whatsapp
+Daniela,Muñoz,Sostenedora,daniela.munoz@colegio-c.cl,,Colegio C,campana-abril-2026,email

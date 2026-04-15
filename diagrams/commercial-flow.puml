@@ -1,0 +1,22 @@
+@startuml
+start
+:Importar leads CSV/XLSX;
+:Normalizar y deduplicar;
+:Scoring y segmentación;
+:Disparar campaña omnicanal;
+if (¿Lead responde?) then (Sí)
+  :Analizar intención/objeción;
+  if (¿Califica para demo?) then (Sí)
+    :Agendar reunión automática;
+    :Registrar evento y trazabilidad;
+  else (No)
+    :Reactivación o nurturing;
+  endif
+else (No)
+  :Reintento controlado;
+endif
+if (¿Caso sensible?) then (Sí)
+  :Escalar a revisión humana;
+endif
+stop
+@enduml

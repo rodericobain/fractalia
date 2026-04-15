@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+rectangle LeadEnrichmentAgent
+rectangle LeadSegmentationAgent
+rectangle LeadScoringAgent
+rectangle MessagePersonalizationAgent
+rectangle OutreachAgent
+rectangle ConversationAgent
+rectangle QualificationAgent
+rectangle MeetingSchedulerAgent
+rectangle HandoffAgent
+rectangle ReactivationAgent
+rectangle AnalyticsInsightAgent
+
+LeadEnrichmentAgent --> LeadSegmentationAgent
+LeadSegmentationAgent --> LeadScoringAgent
+LeadScoringAgent --> OutreachAgent
+MessagePersonalizationAgent --> OutreachAgent
+OutreachAgent --> ConversationAgent
+ConversationAgent --> QualificationAgent
+QualificationAgent --> MeetingSchedulerAgent
+QualificationAgent --> HandoffAgent
+ReactivationAgent --> OutreachAgent
+AnalyticsInsightAgent --> OutreachAgent
+@enduml

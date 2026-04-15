@@ -1,0 +1,61 @@
+{
+  "name": "fractal-leads-cron-import",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "cron-node",
+      "name": "Cron Leads",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.N8N_BACKEND_BASE_URL || 'http://api:3001/api/v1'}}/agents/trigger",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={ \"agentName\": \"LeadEnrichmentAgent\", \"idempotencyKey\": \"cron-enrichment-{{$now}}\", \"payload\": { \"leadId\": \"bulk-refresh\", \"source\": \"n8n-cron\" } }"
+      },
+      "id": "http-trigger-agent",
+      "name": "Trigger Enrichment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Cron Leads": {
+      "main": [
+        [
+          {
+            "node": "Trigger Enrichment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2d9f5a76-9583-4fda-b678-c3f7d72358f9"
+}

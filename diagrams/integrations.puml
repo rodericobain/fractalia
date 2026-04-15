@@ -1,0 +1,16 @@
+@startuml
+actor "Lead" as lead
+rectangle "NestJS Integrations" as integrations
+rectangle "Resend" as resend
+rectangle "WhatsApp Cloud API" as wa
+rectangle "Google Calendar" as gcal
+rectangle "n8n" as n8n
+
+integrations --> resend : EmailProvider.send
+lead --> wa : inbound message
+wa --> integrations : webhook
+integrations --> wa : WhatsAppProvider.send
+integrations --> gcal : CalendarProvider.create/reschedule/cancel
+n8n --> integrations : webhooks + triggers
+integrations --> n8n : orchestration callbacks
+@enduml
